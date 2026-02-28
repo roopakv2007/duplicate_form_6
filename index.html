@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORM-6A - Election Commission of India</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #e8e8e8;
+            padding: 20px;
+            font-size: 13px;
+            color: #000;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border: 2px solid #333;
+            padding: 24px 28px;
+        }
+
+        .header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            text-align: center;
+            color: #555;
+            flex-shrink: 0;
+            background: #f5f5f5;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-center h2 {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .header-center h1 {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .header-center .rule-ref {
+            font-size: 11px;
+        }
+
+        .ack-no {
+            text-align: right;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .ack-no input {
+            border: none;
+            border-bottom: 1px solid #333;
+            width: 120px;
+            font-size: 12px;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            font-style: italic;
+            border: 1px solid #333;
+            padding: 6px;
+            margin: 10px 0;
+            background: #fafafa;
+        }
+
+        .form-body {
+            border: 1px solid #333;
+            padding: 10px 12px;
+        }
+
+        .address-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .address-row .left {
+            flex: 1;
+        }
+
+        .address-row .right {
+            width: 140px;
+            border: 1px solid #333;
+            padding: 6px;
+            font-size: 10px;
+            text-align: center;
+            font-style: italic;
+            color: #333;
+            min-height: 90px;
+            background: #fafafa;
+        }
+
+        .to-line {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .to-line input[type="text"] {
+            border: none;
+            border-bottom: 1px solid #333;
+            width: 55%;
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        .request-text {
+            font-size: 12px;
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 7px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .field-label {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .field-row input[type="text"],
+        .field-row input[type="email"],
+        .field-row input[type="tel"] {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 1px 2px;
+            font-size: 12px;
+            font-family: inherit;
+            min-width: 80px;
+            outline: none;
+            background: transparent;
+        }
+
+        .field-row input:focus {
+            border-bottom: 2px solid #1a3c6e;
+        }
+
+        .full-input {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 1px 2px;
+            font-size: 12px;
+            font-family: inherit;
+            width: 100%;
+            outline: none;
+            background: transparent;
+        }
+
+        .full-input:focus {
+            border-bottom: 2px solid #1a3c6e;
+        }
+
+        .relative-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 7px;
+        }
+
+        .relative-row .field-label {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .radio-group input[type="radio"] {
+            margin: 0 2px;
+        }
+
+        .checkbox-box {
+            width: 14px;
+            height: 14px;
+            border: 1px solid #333;
+            display: inline-block;
+            margin-right: 3px;
+            vertical-align: middle;
+        }
+
+        .dob-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 7px;
+        }
+
+        .dob-row .field-label {
+            font-size: 12px;
+        }
+
+        .dob-boxes {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-left: 6px;
+        }
+
+        .dob-box {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #333;
+            text-align: center;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .dob-box:focus {
+            border-color: #1a3c6e;
+        }
+
+        .dob-sep {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input[type="date"] {
+            border: none;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            padding: 1px 2px;
+        }
+
+        .place-birth {
+            margin-bottom: 7px;
+        }
+
+        .place-birth-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3px 8px;
+            margin-left: 0;
+        }
+
+        .place-birth-grid .pb-label {
+            font-size: 12px;
+            padding-left: 130px;
+        }
+
+        .place-birth-grid input {
+            border: none;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            padding: 1px 2px;
+        }
+
+        .place-birth-grid input:focus {
+            border-bottom: 2px solid #1a3c6e;
+        }
+
+        .gender-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 7px;
+            flex-wrap: wrap;
+        }
+
+        .gender-row .field-label {
+            font-size: 12px;
+        }
+
+        .gender-option {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            border: 1px solid #333;
+            padding: 2px 6px;
+            cursor: pointer;
+        }
+
+        .gender-option input {
+            margin: 0;
+        }
+
+        .mobile-boxes {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .mobile-box {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #333;
+            text-align: center;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .mobile-box:focus {
+            border-color: #1a3c6e;
+        }
+
+        .address-section {
+            margin-bottom: 7px;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: auto auto 1fr;
+            gap: 3px 8px;
+            align-items: center;
+        }
+
+        .address-grid label {
+            font-size: 12px;
+        }
+
+        .address-grid input {
+            border: none;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            padding: 1px 2px;
+            grid-column: 3;
+        }
+
+        .address-grid input:focus {
+            border-bottom: 2px solid #1a3c6e;
+        }
+
+        .address-grid .house-no {
+            grid-column: 2 / 4;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .address-grid .house-no input {
+            flex: 1;
+        }
+
+        .district-pin {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+            flex-wrap: wrap;
+        }
+
+        .district-pin .field-label {
+            font-size: 12px;
+        }
+
+        .district-pin input[type="text"] {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            padding: 1px 2px;
+            min-width: 80px;
+        }
+
+        .pin-boxes {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .pin-box {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #333;
+            text-align: center;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .pin-box:focus {
+            border-color: #1a3c6e;
+        }
+
+        .sign-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 10px;
+        }
+
+        .sign-row .place-date {
+            font-size: 12px;
+        }
+
+        .sign-row .place-date input {
+            border: none;
+            border-bottom: 1px dotted #333;
+            width: 120px;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .sign-row .sig {
+            font-size: 12px;
+            border-bottom: 1px dotted #333;
+            width: 200px;
+            text-align: right;
+        }
+
+        .office-section {
+            border: 1px solid #333;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .office-section p {
+            font-size: 12px;
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .office-section input[type="text"] {
+            border: none;
+            border-bottom: 1px dotted #333;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            padding: 1px 2px;
+        }
+
+        .office-section input:focus {
+            border-bottom: 1px solid #1a3c6e;
+        }
+
+        .office-date-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .office-date-row input[type="text"] {
+            border: none;
+            border-bottom: 1px dotted #333;
+            width: 120px;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .cut-line {
+            display: flex;
+            align-items: center;
+            margin: 14px 0 8px 0;
+            gap: 4px;
+        }
+
+        .cut-line span {
+            font-size: 18px;
+        }
+
+        .cut-line .dashes {
+            flex: 1;
+            border-top: 1px dashed #333;
+        }
+
+        .ack-receipt {
+            border: 1px solid #333;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        .ack-receipt h3 {
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-decoration: underline;
+        }
+
+        .ack-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .ack-grid div {
+            font-size: 12px;
+        }
+
+        .ack-grid input {
+            border: none;
+            border-bottom: 1px dotted #333;
+            width: 100%;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 18px auto 0;
+            padding: 10px 48px;
+            background: #1a3c6e;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 2px solid #0d2448;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #0d2448;
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            margin: 16px auto;
+            padding: 14px 20px;
+            max-width: 340px;
+            background: #e8f5e9;
+            border: 1.5px solid #388e3c;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .success-msg.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .success-msg .check {
+            font-size: 28px;
+            color: #388e3c;
+        }
+
+        .success-msg p {
+            color: #256029;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 4px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .section-heading {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .divider {
+            border-top: 1px solid #ccc;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .page {
+                padding: 12px 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ack-no {
+                text-align: left;
+            }
+
+            .address-row {
+                flex-direction: column;
+            }
+
+            .address-row .right {
+                width: 100%;
+            }
+
+            .place-birth-grid .pb-label {
+                padding-left: 0;
+            }
+
+            .gender-row {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- HEADER -->
+        <div class="header">
+            <div><img src="image.png" width="70" height="70"></div>
+            <div class="header-center">
+                <h2>ELECTION COMMISSION OF INDIA</h2>
+                <h1>FORM-6A</h1>
+                <div class="rule-ref">(See Rule-8B of Registration of Electors Rules, 1960)</div>
+            </div>
+            <div class="ack-no">
+                Acknowledgement No.<input type="text" placeholder="__________"><br>
+                <small>(To be filled by office)</small>
+            </div>
+        </div>
+
+        <div class="form-title">Application for Inclusion of Name in Electoral Roll by an Overseas Elector</div>
+
+        <div class="form-body">
+            <!-- TO ADDRESS + PHOTO BOX -->
+            <div class="address-row">
+                <div class="left">
+                    <div class="to-line">
+                        To, The Electoral Registration Officer, <input type="text"
+                            placeholder="Assembly / Parliamentary Constituency">
+                    </div>
+                    <div class="request-text">
+                        I request that my name may be included in the electoral roll for the Constituency in which my
+                        place of
+                        residence is located as mentioned in (j) below:
+                    </div>
+                </div>
+                <div class="right">
+                    PASTE ONE RECENT PASSPORT SIZE PHOTOGRAPH (3.5 CM X 3.5 CM) SHOWING FRONTAL VIEW OF FULL FACE WITHIN
+                    THIS BOX
+                </div>
+            </div>
+
+            <!-- (a) Name -->
+            <div class="field-row">
+                <span class="field-label">(a) Name *</span>
+                <input type="text" name="fullname" placeholder="">
+            </div>
+
+            <!-- (b) Last Name -->
+            <div class="field-row">
+                <span class="field-label">(b) Last Name *</span>
+                <input type="text" name="surname" placeholder="">
+            </div>
+
+            <!-- (c) Name of relative -->
+            <div class="relative-row">
+                <span class="field-label">(c) Name of relative *</span>
+                <label class="radio-group"><input type="radio" name="relation" value="Father"> Father</label>
+                <label class="radio-group"><input type="radio" name="relation" value="Mother"> Mother</label>
+                <label class="radio-group"><input type="radio" name="relation" value="Husband"> Husband</label>
+                <label class="radio-group"><input type="radio" name="relation" value="Wife"> Wife</label>
+                <label class="radio-group"><input type="radio" name="relation" value="Other"> Other</label>
+                <input type="text" name="relativename"
+                    style="flex:1; border:none; border-bottom:1px solid #333; font-size:12px; font-family:inherit; outline:none; min-width:80px;"
+                    placeholder="">
+            </div>
+
+            <!-- (d) Last Name of relative -->
+            <div class="field-row">
+                <span class="field-label">(d) Last Name of relative *</span>
+                <input type="text" name="relativesurname" placeholder="">
+            </div>
+
+            <!-- (e) Date of Birth -->
+            <div class="dob-row">
+                <span class="field-label">(e) Date of Birth (dd/mm/yyyy)</span>
+                <input type="text" name="dob" placeholder="DD/MM/YYYY" style="border:none; border-bottom:1px solid #333; font-size:12px; font-family:inherit; outline:none; background:transparent; padding:1px 6px; width:110px; margin-left:6px;">
+            </div>
+
+            <!-- (f) Place of Birth -->
+            <div class="field-row" style="align-items:flex-start;">
+                <span class="field-label" style="padding-top:2px;">(f) Place of Birth</span>
+                <div style="flex:1; display:grid; grid-template-columns: 80px 1fr; gap: 3px 8px; align-items:center;">
+                    <span style="font-size:12px;">Village/Town</span>
+                    <input class="full-input" type="text" name="place_village">
+                    <span style="font-size:12px;">District</span>
+                    <input class="full-input" type="text" name="place_district">
+                    <span style="font-size:12px;">State</span>
+                    <input class="full-input" type="text" name="place_state">
+                </div>
+            </div>
+
+            <!-- (g) Gender -->
+            <div class="gender-row">
+                <span class="field-label">(g) Gender (Put a tick mark in proper box)</span>
+                <label class="gender-option"><input type="radio" name="gender" value="Male"> Male</label>
+                <label class="gender-option"><input type="radio" name="gender" value="Female"> Female</label>
+                <label class="gender-option"><input type="radio" name="gender" value="Third Gender"> Third
+                    Gender</label>
+            </div>
+
+            <!-- (h) Email -->
+            <div class="field-row">
+                <span class="field-label">(h) Email id#</span>
+                <input type="email" name="email" placeholder="">
+            </div>
+
+            <!-- (i) Mobile No -->
+            <div class="field-row">
+                <span class="field-label">(i) Mobile No.#</span>
+                <input type="text" name="mobile" maxlength="10" placeholder="__________"
+                    style="border:none; border-bottom:1px solid #333; font-size:12px; font-family:inherit; outline:none; background:transparent; padding:1px 6px; width:130px; letter-spacing:2px;">
+            </div>
+
+            <!-- (j) Address in India -->
+            <div style="margin-bottom:7px;">
+                <div style="font-size:12px; margin-bottom:3px;">(j) Address in India as mentioned in original passport
+                </div>
+                <div style="display:grid; grid-template-columns: 100px 60px 1fr; gap:3px 8px; align-items:center;">
+                    <span style="font-size:12px;"></span>
+                    <span style="font-size:12px;">House No.</span>
+                    <input class="full-input" type="text" name="houseno">
+                    <span style="font-size:12px;">Street/Area/Locality</span>
+                    <span></span>
+                    <input class="full-input" type="text" name="street">
+                    <span style="font-size:12px;">Town/Village</span>
+                    <span></span>
+                    <input class="full-input" type="text" name="town">
+                </div>
+            </div>
+
+            <!-- District + Pin Code -->
+            <div class="district-pin">
+                <span class="field-label">District</span>
+                <input type="text" name="district"
+                    style="flex:1; border:none; border-bottom:1px solid #333; font-size:12px; font-family:inherit; outline:none; background:transparent; max-width:200px;">
+                <span class="field-label" style="margin-left:16px;">Pin Code</span>
+                <input type="text" name="pincode" maxlength="6" placeholder="______"
+                    style="border:none; border-bottom:1px solid #333; font-size:12px; font-family:inherit; outline:none; background:transparent; width:70px; letter-spacing:3px; text-align:center;">
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Place, Date, Signature -->
+            <div class="sign-row">
+                <div class="place-date">
+                    Place <input type="text" name="place" placeholder=".............................."><br><br>
+                    Date <input type="text" name="decldate" placeholder="..............................">
+                </div>
+                <div>
+                    Signature<span
+                        style="display:inline-block; width:200px; border-bottom:1px dotted #333; margin-left:4px;"></span>
+                </div>
+            </div>
+        </div><!-- end form-body -->
+
+        <!-- OFFICE USE SECTION -->
+        <div class="office-section">
+            <p>Application received on <input type="text" style="width:220px;"
+                    placeholder="..........................................................."> (DD/MM/YYYY)</p>
+            <p>The application in Form 6A of Shri/Shrimati/Kumari <input type="text" style="width:260px;"
+                    placeholder=".................................."> has</p>
+            <p>been :- (a) Accepted and the name has been registered in the electoral roll of <input type="text"
+                    style="width:180px;" placeholder="...................."> (constituency)</p>
+            <p>at S.No. <input type="text" style="width:90px;" placeholder=".........................."> Part No. <input
+                    type="text" style="width:90px;" placeholder=".........................."></p>
+            <p>(b) Rejected for the reason:-</p>
+            <input type="text"
+                style="width:100%; border:none; border-bottom:1px dotted #333; margin:6px 0 3px 0; font-size:12px; font-family:inherit; outline:none; background:transparent;">
+            <input type="text"
+                style="width:100%; border:none; border-bottom:1px dotted #333; margin:3px 0; font-size:12px; font-family:inherit; outline:none; background:transparent;">
+            <div class="office-date-row">
+                <div>Date: <input type="text" style="width:140px;" placeholder="__________________"></div>
+                <div>Name/Signature of ERO/AERO</div>
+            </div>
+        </div>
+
+        <!-- CUT LINE -->
+        <div class="cut-line">
+            <span>✂</span>
+            <div class="dashes"></div>
+            <span>✂</span>
+        </div>
+
+        <!-- ACKNOWLEDGEMENT RECEIPT -->
+        <div class="ack-receipt">
+            <h3>Acknowledgement/Receipt</h3>
+            <div class="ack-grid">
+                <div>Acknowledgement Number <input type="text" placeholder="_ _ _ _ _ _ _ _ _ _ _ _"></div>
+                <div>Date <input type="text" placeholder="_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"></div>
+            </div>
+            <div style="font-size:12px; margin-bottom:6px;">
+                Received the application for inclusion in name of self from Shri / Smt. / Ms.
+                <input type="text"
+                    style="width:200px; border:none; border-bottom:1px dotted #333; font-size:12px; font-family:inherit; outline:none; background:transparent;">
+            </div>
+            <div style="font-size:11px; font-style:italic; margin-bottom:8px;">
+                [ Applicant can refer the Acknowledgement No. to check the status of application]
+            </div>
+            <div style="text-align:center; font-size:12px; font-weight:bold;">Name/Signature of ERO/AERO</div>
+        </div>
+
+        <!-- SUBMIT -->
+        <button class="submit-btn" onclick="submitForm()">SUBMIT</button>
+        <div class="success-msg" id="successMsg">
+            <div class="check">✅</div>
+            <p>Form Submitted Successfully</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-advance dob boxes
+        document.querySelectorAll('.dob-box, .mobile-box, .pin-box').forEach((box, i, arr) => {
+            box.addEventListener('input', function () {
+                if (this.value.length >= 1) {
+                    const next = arr[i + 1];
+                    if (next) next.focus();
+                }
+            });
+        });
+
+        function submitForm() {
+            const msg = document.getElementById('successMsg');
+            msg.style.display = 'block';
+            // Force reflow then add show class for fade-in
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    msg.classList.add('show');
+                });
+            });
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+    <script>
+    window.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    params.forEach((value, key) => {
+        const field = document.querySelector('[name="' + key + '"]');
+        if (!field) return;
+
+        if (field.type === "radio") {
+            const radio = document.querySelector('[name="' + key + '"][value="' + value + '"]');
+            if (radio) radio.checked = true;
+        } else {
+            field.value = value;
+        }
+    });
+});
+</script>
+    
+</body>
+
+</html>
